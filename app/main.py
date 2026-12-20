@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from app.database.database import Base, engine
+from app.api.v1.router import api_router
 
 def create_app():
     app = FastAPI(
@@ -13,6 +14,7 @@ def create_app():
         return { "message": "Bienvenidos a la API de Blackened" }
 
     # Endpoints
+    app.include_router(api_router)
 
     return app
 

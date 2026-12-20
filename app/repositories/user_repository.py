@@ -42,7 +42,12 @@ class UserRepository:
         self.db.commit()
         return updated_user
 
-    def delete_user(self, user_id: int) -> bool:
-        result = self.db.execute(delete(UserDB).where(UserDB.id == user_id))
+    def delete_user(self, user_id: int) -> UserDB | None:
+        stmt = (
+            delete(UserDB)
+            .where(UserDB.id == user_id)
+            .returning(UserDB)
+        )
+        deleted_user = self.db.execute(stmt).scalar_one_or_none()
         self.db.commit()
-        return result.rowcount > 0
+        return deleted_user
